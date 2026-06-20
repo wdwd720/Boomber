@@ -1,0 +1,29 @@
+# iPhone "Detector" camera config. Fill in real values from calib/calibrate_camera.py
+# and calib/calibrate_extrinsics.py. Defaults run the synthetic demo out-of-the-box.
+
+# Video source: "synthetic" | an RTSP URL | an OpenCV device index as a string ("0").
+source: synthetic
+width: 1280
+height: 720
+fps: 30
+
+# Pinhole intrinsics in pixels (REPLACE with chessboard-calibrated values).
+fx: 1000.0
+fy: 1000.0
+cx: 640.0
+cy: 360.0
+
+# Physical diameter of the tracked ball (metres) for known-size depth.
+ball_diameter_m: 0.04   # ping-pong ball
+
+# Camera pose in the arm frame.
+# Optical centre position (x forward, y left, z up), metres:
+cam_translation_m: [0.0, 0.5, 0.30]
+# Rotation arm->camera, intrinsic XYZ Euler (roll, pitch, yaw) degrees.
+# [0,0,0] => optical axis (+z cam) aligned with arm forward (+x arm).
+cam_euler_deg: [0.0, 0.0, 0.0]
+
+# Detection
+yolo_model: yolo11n.pt
+target_classes: ["sports ball"]
+min_confidence: 0.35

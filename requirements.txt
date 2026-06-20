@@ -1,0 +1,18 @@
+# --- Core perception "brain" (Tiers T0/T1, runnable & testable with no hardware) ---
+numpy>=1.26
+scipy>=1.11
+filterpy>=1.4.5
+pyyaml>=6.0
+pytest>=8.0
+
+# --- Vision (needed for the live iPhone pipeline; core math does not import these) ---
+opencv-python>=4.9
+# ultralytics provides YOLO detection. Heavy install; only needed for live detection.
+# Install separately when running against a real camera:
+#   pip install ultralytics
+# ultralytics>=8.3
+
+# --- Robot arm (Tiers T1/T2/T3). Only needed when wiring the physical SO-101. ---
+# Install separately at the hackathon (large dependency tree):
+#   pip install lerobot
+# lerobot>=0.1

@@ -1,0 +1,33 @@
+# SO-101 "Tank" arm config. Find the port with `lerobot-find-port`, then calibrate the
+# arm (robot.connect(calibrate=True)). pan_* values map a target bearing to shoulder_pan.
+
+port: /dev/tty.usbmodem0000
+id: boomber_arm
+use_degrees: true
+
+# shoulder_pan = pan_sign * turn_to_deg + pan_zero_offset_deg, clamped to [pan_min, pan_max]
+pan_zero_offset_deg: 0.0
+pan_sign: 1.0
+pan_min_deg: -100.0
+pan_max_deg: 100.0
+
+# Ready/home pose (degrees; gripper.pos is 0..100).
+home_pose:
+  shoulder_pan.pos: 0.0
+  shoulder_lift.pos: -30.0
+  elbow_flex.pos: 60.0
+  wrist_flex.pos: 0.0
+  wrist_roll.pos: 0.0
+  gripper.pos: 20.0
+
+gripper_open: 80.0
+gripper_closed: 15.0
+
+# Scripted throw: keyframes streamed in order. Tune on the real arm.
+throw_keyframes:
+  - {dt: 0.20, joints: {shoulder_lift.pos: -60.0, elbow_flex.pos: 110.0}}   # windup
+  - {dt: 0.06, joints: {shoulder_lift.pos: 40.0, elbow_flex.pos: -10.0}}    # swing
+  - {dt: 0.04, joints: {gripper.pos: 80.0}}                                 # release
+  - {dt: 0.20, joints: {shoulder_lift.pos: -30.0, elbow_flex.pos: 60.0}}    # recover
+release_keyframe_index: 2
+throw_command_hz: 80.0

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual env
+.venv/
+venv/
+
+# Model weights / large artifacts
+*.pt
+*.pth
+*.onnx
+*.engine
+
+# Data / captures / calibration outputs
+data/
+outputs/
+*.mp4
+*.avi
+calib/captures/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

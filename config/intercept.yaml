@@ -1,0 +1,21 @@
+# Ballistics + intercept-search parameters.
+
+gravity: 9.81            # m/s^2, applied along -z in the arm frame
+
+# Projectile launch speed the arm can achieve (m/s). SET FROM THROW CALIBRATION.
+# The SO-101 flick realistically yields only a few m/s with a light foam ball;
+# ~4 m/s is optimistic-but-plausible after a vigorous flick.
+launch_speed_mps: 4.0
+
+arm_reach_m: 0.45        # max horizontal distance the arm can plausibly hit
+arm_min_reach_m: 0.10
+
+# Intercept-time search window/resolution (seconds).
+t_min: 0.05
+t_max: 2.0
+t_step: 0.02
+
+# Arm's own throw-to-release latency, used to schedule the release earlier.
+throw_latency_s: 0.15
+
+lead_enabled: true

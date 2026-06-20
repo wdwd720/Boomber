@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boomber"
+version = "0.1.0"
+description = "Vision-guided robotic targeting: iPhone detector + SO-101 throwing arm."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "filterpy>=1.4.5",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+vision = ["opencv-python>=4.9", "ultralytics>=8.3"]
+robot = ["lerobot>=0.1"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+boomber = "boomber.main:main"
+
+[tool.setuptools.packages.find]
+include = ["boomber*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

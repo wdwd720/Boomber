@@ -1,0 +1,6 @@
+trial,swing_shoulder_lift_deg,swing_elbow_flex_deg,release_dt_s,measured_launch_speed_mps,launch_bearing_deg,launch_elevation_deg,notes
+0,40.000,-10.000,0.0400,,,,
+1,25.000,-10.000,0.0400,,,,
+2,55.000,-10.000,0.0400,,,,
+3,40.000,-25.000,0.0400,,,,
+4,40.000,5.000,0.0400,,,,
